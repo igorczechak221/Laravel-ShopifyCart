@@ -11,9 +11,7 @@ $countries
 @section('main')
 <div class="container">
     <div class="row justify-content-center">
-        {{-- <div class="col-12">
-            <h2 class="title-page">{{ trans('account.my_profile') }}</h2>
-        </div> --}}
+
         <div class="col-12 col-sm-12 col-md-3">
             @include($templatePath.'.account.nav_customer')
         </div>
@@ -217,23 +215,6 @@ $countries
 
                                 @if($errors->has('birthday'))
                                 <span class="help-block">{{ $errors->first('birthday') }}</span>
-                                @endif
-
-                            </div>
-                        </div>
-                        @endif
-
-                        @if (sc_config('customer_group'))
-                        <div class="form-group row {{ $errors->has('group') ? ' has-error' : '' }}">
-                            <label for="group"
-                                class="col-md-4 col-form-label text-md-right">{{ trans('account.group') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="group" type="text" class="form-control" name="group" required
-                                    value="{{ (old('group'))?old('group'):$user['group']}}">
-
-                                @if($errors->has('group'))
-                                <span class="help-block">{{ $errors->first('group') }}</span>
                                 @endif
 
                             </div>
