@@ -22,51 +22,51 @@
                         <div class="fields-group">
 
                             @if (sc_config('customer_lastname'))
-                            <div class="form-group row {{ $errors->has('first_name') ? ' has-error' : '' }}">
+                            <div class="form-group row {{ $errors->has('reg_first_name') ? ' has-error' : '' }}">
                                 <label for="first_name"
                                     class="col-sm-2 col-form-label text-md-right">{{ trans('account.first_name') }}</label>
     
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                         <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                    <input id="first_name" type="text" class="form-control" name="first_name" required
-                                        value="{{ (old('first_name', $customer['first_name'] ?? ''))}}">
+                                    <input id="reg_first_name" type="text" class="form-control" name="reg_first_name" required
+                                        value="{{ (old('reg_first_name', $customer['first_name'] ?? ''))}}">
                                     </div>
-                                    @if($errors->has('first_name'))
-                                    <span class="help-block">{{ $errors->first('first_name') }}</span>
+                                    @if($errors->has('reg_first_name'))
+                                    <span class="help-block">{{ $errors->first('reg_first_name') }}</span>
                                     @endif
     
                                 </div>
                             </div>
-                            <div class="form-group row {{ $errors->has('last_name') ? ' has-error' : '' }}">
-                                <label for="last_name"
+                            <div class="form-group row {{ $errors->has('reg_last_name') ? ' has-error' : '' }}">
+                                <label for="reg_last_name"
                                     class="col-sm-2 col-form-label text-md-right">{{ trans('account.last_name') }}</label>
     
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                         <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                    <input id="last_name" type="text" class="form-control" name="last_name" required
-                                        value="{{ (old('last_name', $customer['last_name'] ?? ''))}}">
+                                    <input id="reg_last_name" type="text" class="form-control" name="reg_last_name" required
+                                        value="{{ (old('reg_last_name', $customer['last_name'] ?? ''))}}">
                                     </div>
-                                    @if($errors->has('last_name'))
-                                    <span class="help-block">{{ $errors->first('last_name') }}</span>
+                                    @if($errors->has('reg_last_name'))
+                                    <span class="help-block">{{ $errors->first('reg_last_name') }}</span>
                                     @endif
     
                                 </div>
                             </div>
                             @else
-                            <div class="form-group row {{ $errors->has('first_name') ? ' has-error' : '' }}">
-                                <label for="first_name"
+                            <div class="form-group row {{ $errors->has('reg_first_name') ? ' has-error' : '' }}">
+                                <label for="reg_first_name"
                                     class="col-sm-2 col-form-label text-md-right">{{ trans('account.name') }}</label>
     
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                         <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                    <input id="first_name" type="text" class="form-control" name="first_name" required
-                                        value="{{ (old('first_name', $customer['first_name'] ?? ''))}}">
+                                    <input id="reg_first_name" type="text" class="form-control" name="reg_first_name" required
+                                        value="{{ (old('reg_first_name', $customer['first_name'] ?? ''))}}">
                                     </div>
-                                    @if($errors->has('first_name'))
-                                    <span class="help-block">{{ $errors->first('first_name') }}</span>
+                                    @if($errors->has('reg_first_name'))
+                                    <span class="help-block">{{ $errors->first('reg_first_name') }}</span>
                                     @endif
     
                                 </div>
@@ -75,18 +75,18 @@
     
     
                             @if (sc_config('customer_phone'))
-                            <div class="form-group row {{ $errors->has('phone') ? ' has-error' : '' }}">
-                                <label for="phone"
+                            <div class="form-group row {{ $errors->has('reg_phone') ? ' has-error' : '' }}">
+                                <label for="reg_phone"
                                     class="col-sm-2 col-form-label text-md-right">{{ trans('account.phone') }}</label>
     
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                         <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                    <input id="phone" type="text" class="form-control" name="phone" required
-                                        value="{{ (old('phone', $customer['phone'] ?? ''))}}">
+                                    <input id="phone" type="text" class="form-control" name="reg_phone" required
+                                        value="{{ (old('reg_phone', $customer['phone'] ?? ''))}}">
                                     </div>
-                                    @if($errors->has('phone'))
-                                    <span class="help-block">{{ $errors->first('phone') }}</span>
+                                    @if($errors->has('reg_phone'))
+                                    <span class="help-block">{{ $errors->first('reg_phone') }}</span>
                                     @endif
     
                                 </div>
@@ -94,89 +94,89 @@
                             @endif
     
                             @if (sc_config('customer_postcode'))
-                            <div class="form-group row {{ $errors->has('postcode') ? ' has-error' : '' }}">
-                                <label for="postcode"
+                            <div class="form-group row {{ $errors->has('reg_postcode') ? ' has-error' : '' }}">
+                                <label for="reg_postcode"
                                     class="col-sm-2 col-form-label text-md-right">{{ trans('account.postcode') }}</label>
     
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                         <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                    <input id="postcode" type="text" class="form-control" name="postcode" required
-                                        value="{{ (old('postcode', $customer['postcode'] ?? ''))}}">
+                                    <input id="reg_postcode" type="text" class="form-control" name="reg_postcode" required
+                                        value="{{ (old('reg_postcode', $customer['postcode'] ?? ''))}}">
                                     </div>
     
-                                    @if($errors->has('postcode'))
-                                    <span class="help-block">{{ $errors->first('postcode') }}</span>
+                                    @if($errors->has('reg_postcode'))
+                                    <span class="help-block">{{ $errors->first('reg_postcode') }}</span>
                                     @endif
     
                                 </div>
                             </div>
                             @endif
     
-                            <div class="form-group row {{ $errors->has('email') ? ' has-error' : '' }}">
-                                <label for="email"
+                            <div class="form-group row {{ $errors->has('reg_email') ? ' has-error' : '' }}">
+                                <label for="reg_email"
                                     class="col-sm-2 col-form-label text-md-right">{{ trans('account.email') }}</label>
     
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                         <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                    <input id="email" type="text" class="form-control" name="email" required
-                                        value="{{ (old('email',$customer['email'] ?? ''))}}">
+                                    <input id="reg_email" type="text" class="form-control" name="reg_email" required
+                                        value="{{ (old('reg_email',$customer['email'] ?? ''))}}">
                                     </div>
     
-                                    @if($errors->has('email'))
-                                    <span class="help-block">{{ $errors->first('email') }}</span>
+                                    @if($errors->has('reg_email'))
+                                    <span class="help-block">{{ $errors->first('reg_email') }}</span>
                                     @endif
     
                                 </div>
                             </div>
     
                             @if (sc_config('customer_address2'))
-                            <div class="form-group row {{ $errors->has('address1') ? ' has-error' : '' }}">
-                                <label for="address1"
+                            <div class="form-group row {{ $errors->has('reg_address1') ? ' has-error' : '' }}">
+                                <label for="reg_address1"
                                     class="col-sm-2 col-form-label text-md-right">{{ trans('account.address1') }}</label>
     
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                         <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                    <input id="address1" type="text" class="form-control" name="address1" required
-                                        value="{{ (old('address1', $customer['address1'] ?? ''))}}">
+                                    <input id="reg_address1" type="text" class="form-control" name="reg_address1" required
+                                        value="{{ (old('reg_address1', $customer['address1'] ?? ''))}}">
                                     </div>
-                                    @if($errors->has('address1'))
-                                    <span class="help-block">{{ $errors->first('address1') }}</span>
+                                    @if($errors->has('reg_address1'))
+                                    <span class="help-block">{{ $errors->first('reg_address1') }}</span>
                                     @endif
     
                                 </div>
                             </div>
     
-                            <div class="form-group row {{ $errors->has('address2') ? ' has-error' : '' }}">
-                                <label for="address2"
+                            <div class="form-group row {{ $errors->has('reg_address2') ? ' has-error' : '' }}">
+                                <label for="reg_address2"
                                     class="col-sm-2 col-form-label text-md-right">{{ trans('account.address2') }}</label>
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                         <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                    <input id="address2" type="text" class="form-control" name="address2" required
-                                        value="{{ (old('address2', $customer['address2'] ?? ''))}}">
+                                    <input id="reg_address2" type="text" class="form-control" name="reg_address2" required
+                                        value="{{ (old('reg_address2', $customer['address2'] ?? ''))}}">
                                     </div>
-                                    @if($errors->has('address2'))
-                                    <span class="help-block">{{ $errors->first('address2') }}</span>
+                                    @if($errors->has('reg_address2'))
+                                    <span class="help-block">{{ $errors->first('reg_address2') }}</span>
                                     @endif
     
                                 </div>
                             </div>
                             @else
-                            <div class="form-group row {{ $errors->has('address1') ? ' has-error' : '' }}">
-                                <label for="address1"
+                            <div class="form-group row {{ $errors->has('reg_address1') ? ' has-error' : '' }}">
+                                <label for="reg_address1"
                                     class="col-sm-2 col-form-label text-md-right">{{ trans('account.address') }}</label>
     
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                         <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                    <input id="address1" type="text" class="form-control" name="address1" required
-                                        value="{{ (old('address1', $customer['address1'] ?? ''))}}">
+                                    <input id="reg_address1" type="text" class="form-control" name="reg_address1" required
+                                        value="{{ (old('reg_address1', $customer['address1'] ?? ''))}}">
                                     </div>
-                                    @if($errors->has('address1'))
-                                    <span class="help-block">{{ $errors->first('address1') }}</span>
+                                    @if($errors->has('reg_address1'))
+                                    <span class="help-block">{{ $errors->first('reg_address1') }}</span>
                                     @endif
     
                                 </div>
@@ -186,22 +186,22 @@
     
                             @if (sc_config('customer_country'))
                             @php
-                            $country = old('country', $customer['country'] ?? '');
+                            $country = old('reg_country', $customer['country'] ?? '');
                             @endphp
     
-                            <div class="form-group row {{ $errors->has('country') ? ' has-error' : '' }}">
-                                <label for="country"
+                            <div class="form-group row {{ $errors->has('reg_country') ? ' has-error' : '' }}">
+                                <label for="reg_country"
                                     class="col-sm-2 col-form-label text-md-right">{{ trans('account.country') }}</label>
                                 <div class="col-sm-8">
-                                    <select class="form-control country" style="width: 100%;" name="country">
+                                    <select class="form-control reg_country" style="width: 100%;" name="reg_country">
                                         <option>__{{ trans('account.country') }}__</option>
                                         @foreach ($countries as $k => $v)
                                         <option value="{{ $k }}" {{ ($country == $k) ? 'selected':'' }}>{{ $v }}</option>
                                         @endforeach
                                     </select>
-                                    @if ($errors->has('country'))
+                                    @if ($errors->has('reg_country'))
                                     <span class="help-block">
-                                        {{ $errors->first('country') }}
+                                        {{ $errors->first('reg_country') }}
                                     </span>
                                     @endif
                                 </div>
@@ -210,40 +210,40 @@
     
                             @if (sc_config('customer_sex'))
                             @php
-                            $sex = old('sex', $customer['sex'] ?? 0);
+                            $sex = old('reg_sex', $customer['sex'] ?? 0);
                             @endphp
-                            <div class="form-group{{ $errors->has('sex') ? ' has-error' : '' }}">
+                            <div class="form-group{{ $errors->has('reg_sex') ? ' has-error' : '' }}">
                                 <label
-                                    class="col-sm-2 validate account_input {{ ($errors->has('sex'))?"input-error":"" }}">{{ trans('account.sex') }}:
+                                    class="col-sm-2 validate account_input {{ ($errors->has('reg_sex'))?"input-error":"" }}">{{ trans('account.sex') }}:
                                 </label>
                                 <div class="col-sm-8">
-                                <label class="radio-inline"><input value="0" type="radio" name="sex"
+                                <label class="radio-inline"><input value="0" type="radio" name="reg_sex"
                                         {{ ($sex == 0)?'checked':'' }}> {{ trans('account.sex_women') }}</label>
-                                <label class="radio-inline"><input value="1" type="radio" name="sex"
+                                <label class="radio-inline"><input value="1" type="radio" name="reg_sex"
                                         {{ ($sex == 1)?'checked':'' }}> {{ trans('account.sex_men') }}</label>
                                 </div>
-                                @if ($errors->has('sex'))
+                                @if ($errors->has('reg_sex'))
                                 <span class="help-block">
-                                    {{ $errors->first('sex') }}
+                                    {{ $errors->first('reg_sex') }}
                                 </span>
                                 @endif
                             </div>
                             @endif
     
                             @if (sc_config('customer_birthday'))
-                            <div class="form-group row {{ $errors->has('birthday') ? ' has-error' : '' }}">
-                                <label for="birthday"
+                            <div class="form-group row {{ $errors->has('reg_birthday') ? ' has-error' : '' }}">
+                                <label for="reg_birthday"
                                     class="col-sm-2 col-form-label text-md-right">
                                     {{ trans('account.birthday') }}</label>
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                     <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                    <input type="date" id="birthday" data-date-format="YYYY-MM-DD" class="form-control"
-                                        name="birthday" required
-                                        value="{{ (old('birthday', $customer['birthday'] ?? ''))}}">
+                                    <input type="date" id="reg_birthday" data-date-format="YYYY-MM-DD" class="form-control"
+                                        name="reg_birthday" required
+                                        value="{{ (old('reg_birthday', $customer['birthday'] ?? ''))}}">
                                     </div>
-                                    @if($errors->has('birthday'))
-                                    <span class="help-block">{{ $errors->first('birthday') }}</span>
+                                    @if($errors->has('reg_birthday'))
+                                    <span class="help-block">{{ $errors->first('reg_birthday') }}</span>
                                     @endif
     
                                 </div>
@@ -251,19 +251,19 @@
                             @endif
 
                             @if (sc_config('customer_group'))
-                            <div class="form-group row {{ $errors->has('group') ? ' has-error' : '' }}">
-                                <label for="group"
+                            <div class="form-group row {{ $errors->has('reg_group') ? ' has-error' : '' }}">
+                                <label for="reg_group"
                                     class="col-sm-2 col-form-label text-md-right">{{ trans('account.group') }}</label>
     
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                         <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                    <input id="group" type="number" class="form-control" name="group" required
-                                        value="{{ (old('group', $customer['group'] ?? ''))}}">
+                                    <input id="reg_group" type="number" class="form-control" name="reg_group" required
+                                        value="{{ (old('reg_group', $customer['group'] ?? ''))}}">
                                     </div>
     
-                                    @if($errors->has('group'))
-                                    <span class="help-block">{{ $errors->first('group') }}</span>
+                                    @if($errors->has('reg_group'))
+                                    <span class="help-block">{{ $errors->first('reg_group') }}</span>
                                     @endif
     
                                 </div>
@@ -271,16 +271,16 @@
                             @endif
 
 
-                            <div class="form-group  row {{ $errors->has('password') ? ' has-error' : '' }}">
+                            <div class="form-group  row {{ $errors->has('reg_password') ? ' has-error' : '' }}">
                                 <label for="password" class="col-sm-2  col-form-label text-md-right">{{ trans('customer.password') }}</label>
                                 <div class="col-sm-8">
                                     <div class="input-group">
                                         <span class="input-group-addon"><i class="fa fa-pencil fa-fw"></i></span>
-                                        <input type="text"   id="password" name="password" value="{{ old('password')??'' }}" class="form-control password" placeholder="" />
+                                        <input type="text"   id="reg_password" name="reg_password" value="{{ old('reg_password')??'' }}" class="form-control reg_password" placeholder="" />
                                     </div>
-                                        @if ($errors->has('password'))
+                                        @if ($errors->has('reg_password'))
                                             <span class="help-block">
-                                                {{ $errors->first('password') }}
+                                                {{ $errors->first('reg_password') }}
                                             </span>
                                         @else
                                             @if ($customer)
@@ -293,9 +293,9 @@
                             </div>
 
                             <div class="form-group  ">
-                                <label for="status" class="col-sm-2  col-form-label">{{ trans('customer.status') }}</label>
+                                <label for="reg_status" class="col-sm-2  col-form-label">{{ trans('customer.status') }}</label>
                                 <div class="col-sm-8">
-                                    <input class="input" type="checkbox" name="status"  {{ old('status',(empty($customer['status'])?0:1))?'checked':''}}>
+                                    <input class="input" type="checkbox" name="reg_status"  {{ old('reg_status',(empty($customer['status'])?0:1))?'checked':''}}>
 
                                 </div>
                             </div>
