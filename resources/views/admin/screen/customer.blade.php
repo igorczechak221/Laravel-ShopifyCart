@@ -327,26 +327,100 @@
                 </form>
 
             </div>
+
+            <div class="box">
+                @if (!empty($addresses))
+                    <div class="box-header with-border">
+                        <h2 class="box-title">{{ trans('account.address_list') }}</h2>
+                    </div>
+                    @foreach($addresses as $address)
+                        <div class="list">
+                        @if (sc_config('customer_lastname'))
+                        <b>{{ trans('account.first_name') }}:</b> {{ $address['first_name'] }}<br>
+                        <b>{{ trans('account.last_name') }}:</b> {{ $address['last_name'] }}<br>
+                        @else
+                        <b>{{ trans('account.name') }}:</b> {{ $address['first_name'] }}<br>
+                        @endif
+                        
+                        @if (sc_config('customer_phone'))
+                        <b>{{ trans('account.phone') }}:</b> {{ $address['phone'] }}<br>
+                        @endif
+            
+                        @if (sc_config('customer_postcode'))
+                        <b>{{ trans('account.postcode') }}:</b> {{ $address['postcode'] }}<br>
+                        @endif
+            
+                        @if (sc_config('customer_address2'))
+                        <b>{{ trans('account.address1') }}:</b> {{ $address['address1'] }}<br>
+                        <b>{{ trans('account.address2') }}:</b> {{ $address['address2'] }}<br>
+                        @else
+                        <b>{{ trans('account.address') }}:</b> {{ $address['first_address1'] }}<br>
+                        @endif
+            
+                        @if (sc_config('customer_country'))
+                        <b>{{ trans('account.country') }}:</b> {{ $countries[$address['country']] ?? $address['country'] }}<br>
+                        @endif
+            
+                        <span class="btn">
+                            <a href="{{ route('admin_customer.update_address', ['id' => $address->id]) }}"><i class="fa fa-edit"></i></a>
+                        </span>
+                        <span class="btn">
+                            <a href="#" title="Delete" class="delete-address" data-id="{{ $address->id }}"><i class="fa fa-trash"></i></a>
+                        </span>
+                        @if ($address->id == $customer['address_id'])
+                        <span class="btn" title="Add default"><i class="fa fa-university" aria-hidden="true"></i></span>
+                        @endif
+                        </div>
+                    @endforeach
+                @endif
+            </div>
+
+
         </div>
     </div>
 @endsection
 
 @push('styles')
-
+<style>
+    .list{
+        padding: 5px;
+        margin: 5px;
+        border-bottom: 1px solid #dcc1c1;
+    }
+</style>
 @endpush
 
 @push('scripts')
 
 
-
 <script type="text/javascript">
-
 $(document).ready(function() {
     $('.select2').select2()
 });
-
-
-
 </script>
+
+<script>
+    $('.delete-address').click(function(){
+      var r = confirm("{{ trans('account.confirm_delete') }}");
+      if(!r) {
+        return;
+      }
+      var id = $(this).data('id');
+      $.ajax({
+              url:'{{ route("admin_customer.delete_address") }}',
+              type:'POST',
+              dataType:'json',
+              data:{id:id,"_token": "{{ csrf_token() }}"},
+                  beforeSend: function(){
+                  $('#loading').show();
+              },
+              success: function(data){
+                if(data.error == 0) {
+                  location.reload();
+                }
+              }
+          });
+    });
+  </script>
 
 @endpush
